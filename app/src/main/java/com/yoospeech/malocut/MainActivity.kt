@@ -27,7 +27,7 @@ import kotlin.math.roundToInt
 class MainActivity : ComponentActivity() {
  override fun onCreate(savedInstanceState: Bundle?) {
   super.onCreate(savedInstanceState)
-  setContent { MaterialTheme(colorScheme = lightColorScheme(primary = Color(0xFF655044), background = Color(0xFFFFF8F2))) { Surface { MaloCut { text -> startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, text) }, "디자이너에게 공유")) } } } }
+  setContent { MaterialTheme(colorScheme = lightColorScheme(primary = Color(0xFF655044), background = Color(0xFFFFF8F2))) { Surface { MaloCut(share = { text -> startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, text) }, "디자이너에게 공유")) }) } } }
  }
 }
 @Composable fun MaloCut(share: (String) -> Unit, vm: HairViewModel = viewModel()) {
